@@ -37,10 +37,10 @@ AI 비전 기술로 얼굴형을 분석하고, 가상 피팅으로 시술 전 �
 
 ```
 ┌── CLIENT ──┐         ┌── BACKEND ──┐          ┌──────── AI (google-genai) ────────┐
-│ React 18   │  HTTP   │ FastAPI     │          │  gemini-2.0-flash                 │
+│ React 18   │  HTTP   │ FastAPI     │          │  gemini-3-flash-preview           │
 │ SPA        │────────▶│ REST 서버   │─────────▶│  얼굴 분석(JSON) · 스타일 추천     │
 │ TS 5·Vite7 │         │ 이미지 합성 │          │                                   │
-└────────────┘         └─────────────┘          │  imagen-3.0-generate-002          │
+└────────────┘         └─────────────┘          │  gemini-2.5-flash-image           │
                               │                  │  가상 피팅 · 시간변화 · 4방향     │
                               ▼                  └───────────────────────────────────┘
                      생성 결과를 파일로 저장 후 URL 반환 (AI 이미지 파이프라인 중심 구조)
@@ -53,7 +53,7 @@ AI 비전 기술로 얼굴형을 분석하고, 가상 피팅으로 시술 전 �
 | 구분 | 기술 |
 |------|------|
 | **Backend** | Python 3.12, FastAPI, Uvicorn, Pydantic |
-| **AI / LLM** | Google Gemini API — `gemini-2.0-flash`(얼굴 분석·추천), `imagen-3.0-generate-002`(이미지 생성) |
+| **AI / LLM** | Google Gemini API — `gemini-3-flash-preview`(얼굴 분석·추천), `gemini-2.5-flash-image`(이미지 생성) |
 | **Frontend** | React 18, TypeScript, Vite, TailwindCSS, Framer Motion |
 
 ---
@@ -82,8 +82,8 @@ AI 비전 기술로 얼굴형을 분석하고, 가상 피팅으로 시술 전 �
 
 ### AI/LLM 통합
 - google-genai SDK를 활용한 Gemini API 호출 구현
-- `gemini-2.0-flash` : 얼굴 분석(JSON 구조화), 스타일 추천
-- `imagen-3.0-generate-002` : 가상 피팅·시간 변화·4방향 앵글 이미지 생성
+- `gemini-3-flash-preview` : 얼굴 분석(JSON 구조화), 스타일 추천
+- `gemini-2.5-flash-image` : 가상 피팅·시간 변화·4방향 앵글 이미지 생성
 
 ### 품질 검증 및 테스트
 - 분석·추천·피팅 결과 품질 검증 전담 — 조명·각도·화질 등 다양한 입력 케이스 테스트
